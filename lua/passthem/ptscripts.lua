@@ -89,3 +89,29 @@ local function copy_code_block()
 end
 
 vim.keymap.set("x", "<leader>cy", copy_code_block, { desc = "复制为带文件名和行号的代码块" })
+
+--->
+---> 以命令行打开的项目为根目录
+--->
+
+-- 文件管理器（如 Oil）会在启动过程中把 argv 改写成自己的 URI，所以先记下原始参数
+local startup_arg = vim.fn.argv(0)
+
+vim.api.nvim_create_autocmd("VimEnter", {
+    desc = "启动时将 cwd 切换到命令行打开的项目根目录",
+
+    callback = function()
+        if startup_arg == "" or startup_arg == "-" then
+            return
+        end
+
+        local path = vim.fs.normalize(vim.fn.fnamemodify(startup_arg, ":p"))
+        local root = vim.fs.root(path, { ".git" })
+            or (vim.fn.isdirectory(path) == 1 and path)
+        if not root or root == vim.fn.getcwd() then
+            return
+        end
+
+        vim.cmd.cd({ args = { vim.fn.fnameescape(root) } })
+    end,
+})
