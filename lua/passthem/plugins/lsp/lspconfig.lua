@@ -8,13 +8,30 @@ local function setup_local_lsp()
     --     ),
     -- })
 
-    vim.lsp.enable({
+    local dynamic_cmd = {
+        ts_ls = 'typescript-language-server',
+        astro = 'astro-ls',
+        eslint = 'vscode-eslint-language-server',
+        svelte = 'svelteserver',
+        tailwindcss = 'tailwindcss-language-server',
+        yamlls = 'yaml-language-server',
+    }
+
+    local function installed(name)
+        local cmd = (vim.lsp.config[name] or {}).cmd
+        local bin = type(cmd) == 'table' and cmd[1]
+            or (type(cmd) == 'string' and cmd)
+            or dynamic_cmd[name]
+        return bin == nil or vim.fn.executable(bin) == 1
+    end
+
+    vim.lsp.enable(vim.tbl_filter(installed, {
         'nu_lsp', 'nixd', 'gopls', 'ts_ls', 'ruff', 'basedpyright', 'godot',
         'rust_analyzer', 'clangd', 'just', 'tinymist', 'astro', 'eslint',
-        'eslint_d', 'dockerls', 'docker_compose_language_service', 'svelte',
+        'dockerls', 'docker_compose_language_service', 'svelte',
         'tailwindcss', 'vue_ls', 'wgsl_analyzer', 'yamlls', 'taplo',
         'systemd_lsp', 'lua_ls', 'neocmake', 'zls', 'c3_lsp',
-    })
+    }))
 end
 
 local function configure_lsp()
