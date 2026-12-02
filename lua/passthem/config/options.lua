@@ -135,6 +135,11 @@ vim.opt.isfname:append("@-@")
 ---> 注册额外的语言
 --->
 
+-- 内建检测会把 *.h 判成 cpp（nvim 0.12 起），这里统一当 C 处理。
+-- 注意这只会影响 nvim 侧的 ft/语法；clangd 解析 .h 时仍按 Objective-C++ 处理，
+-- 需要项目里有 `-x c`（.clangd 或 compile_flags.txt）。
+vim.g.c_syntax_for_h = true
+
 vim.filetype.add({
     extension = {
         mdx = 'mdx'
