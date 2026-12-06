@@ -1,13 +1,4 @@
 local function setup_local_lsp()
-    -- -- GDScript
-    -- vim.lsp.config('godot', {
-    --     name = 'Godot',
-    --     cmd = { 'nc', '127.0.0.1', '6005' },
-    --     root_dir = vim.fs.dirname(
-    --         vim.fs.find({ 'project.godot', '.git' }, { upward = true })[1]
-    --     ),
-    -- })
-
     local dynamic_cmd = {
         ts_ls = 'typescript-language-server',
         astro = 'astro-ls',
@@ -26,7 +17,7 @@ local function setup_local_lsp()
     end
 
     vim.lsp.enable(vim.tbl_filter(installed, {
-        'nu_lsp', 'nixd', 'gopls', 'ts_ls', 'ruff', 'basedpyright', 'godot',
+        'nu_lsp', 'nixd', 'gopls', 'ts_ls', 'ruff', 'ty', 'godot',
         'rust_analyzer', 'clangd', 'just', 'tinymist', 'astro', 'eslint',
         'dockerls', 'docker_compose_language_service', 'svelte',
         'tailwindcss', 'vue_ls', 'wgsl_analyzer', 'yamlls', 'taplo',
@@ -54,22 +45,6 @@ local function configure_lsp()
         formatterMode = "typstyle",
         exportPDF = "onType",
         semanticTokens = "disable",
-    })
-
-    vim.lsp.config('basedpyright', {
-        settings = {
-            basedpyright = {
-                analysis = {
-                    typeCheckingMode = 'standard',
-                    diagnosticSeverityOverrides = {
-                        reportMissingTypeArgument = 'warning',
-                        reportUnusedCallResult = 'none',
-                        reportAny = 'none',
-                        reportExplicitAny = 'none',
-                    },
-                },
-            },
-        },
     })
 
     vim.lsp.config('vtsls', {
