@@ -17,7 +17,7 @@ local function setup_local_lsp()
     end
 
     vim.lsp.enable(vim.tbl_filter(installed, {
-        'nu_lsp', 'nixd', 'gopls', 'ts_ls', 'ruff', 'ty', 'godot',
+        'nu_lsp', 'nixd', 'gopls', 'vtsls', 'ruff', 'ty', 'godot',
         'rust_analyzer', 'clangd', 'just', 'tinymist', 'astro', 'eslint',
         'dockerls', 'docker_compose_language_service', 'svelte',
         'tailwindcss', 'vue_ls', 'wgsl_analyzer', 'yamlls', 'taplo',
@@ -47,6 +47,10 @@ local function configure_lsp()
         semanticTokens = "disable",
     })
 
+    local vue_bin = vim.fn.resolve(vim.fn.exepath('vue-language-server'))
+    local vue_plugin = vim.fn.fnamemodify(vue_bin, ':h:h')
+        .. '/lib/language-tools/packages/language-server'
+
     vim.lsp.config('vtsls', {
         filetypes = { 'typescript', 'javascript', 'typescriptreact', 'javascriptreact', 'vue' },
         settings = {
@@ -54,11 +58,11 @@ local function configure_lsp()
                 tsserver = {
                     globalPlugins = {
                         {
-                            name = "@vue/typescript-plugin",
-                            location = vim.fn.stdpath("data")
-                                .. "/mason/packages/vue-language-server/node_modules/@vue/language-server",
-                            languages = { "vue" },
-                            configNamespace = "typescript",
+                            name = '@vue/typescript-plugin',
+                            location = vue_plugin,
+                            languages = { 'vue' },
+                            enableForWorkspaceTypeScriptVersions = true,
+                            configNamespace = 'typescript',
                         },
                     },
                 },
@@ -113,13 +117,13 @@ local function diagnostic_utils()
     })
 
     return {
-        toggle_virtual_text = function ()
+        toggle_virtual_text = function()
             virtual_text = not virtual_text
             vim.diagnostic.config({
                 virtual_text = virtual_text,
             })
         end,
-        toggle_underline = function ()
+        toggle_underline = function()
             underline = not underline
             vim.diagnostic.config({
                 underline = underline,
@@ -172,10 +176,10 @@ return {
         vim.keymap.set("n", "<leader>lh", function()
             vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
         end, { desc = "类型标签" })
-        vim.keymap.set("n", "<leader>ll", function ()
+        vim.keymap.set("n", "<leader>ll", function()
             utils.toggle_virtual_text()
         end, { desc = "行内错误标注" })
-        vim.keymap.set("n", "<leader>lu", function ()
+        vim.keymap.set("n", "<leader>lu", function()
             utils.toggle_underline()
         end, { desc = "下划线" })
 
