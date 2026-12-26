@@ -17,7 +17,7 @@ local function setup_local_lsp()
     end
 
     vim.lsp.enable(vim.tbl_filter(installed, {
-        'nu_lsp', 'nixd', 'gopls', 'vtsls', 'ruff', 'ty', 'godot',
+        'nu_lsp', 'nixd', 'gopls', 'vtsls', 'ruff', 'ty', 'godot', 'slangd',
         'rust_analyzer', 'clangd', 'just', 'tinymist', 'astro', 'eslint',
         'dockerls', 'docker_compose_language_service', 'svelte',
         'tailwindcss', 'vue_ls', 'wgsl_analyzer', 'yamlls', 'taplo',
